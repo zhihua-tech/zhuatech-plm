@@ -25,7 +25,58 @@ import jakarta.persistence.*; import java.time.LocalDate;
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    public void advance(){this.status=switch(status){case "草稿"->"评审中";case "评审中"->"待实施";case "待实施"->"验证中";case "验证中"->"已关闭";default->status;};}
+    public void identify(String login) {
+        if (createdBy!=null || getId()!=null) throw new IllegalStateException("申请号已创建");
+        createdBy=login;
+    }
+
+    @Version private long revision;
+    @Column(length=40) private String createdBy;
+    @Column(length=40) private String submittedBy;
+    @Column(length=40) private String approvedBy;
+    @Column(length=40) private String implementedBy;
+    @Column(length=80) private String versionAtReview;
+
+    public long getRevision() { return revision; }
+    public String getCreatedBy() { return createdBy; }
+    public String getSubmittedBy() { return submittedBy; }
+    public String getApprovedBy() { return approvedBy; }
+    public String getImplementedBy() { return implementedBy; }
+    public String getVersionAtReview() { return versionAtReview; }
+
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    public void correct(String headline, String kind, String why, String person, String risk, LocalDate day) {
+        if(!"草稿".equals(status)) throw new IllegalStateException("仅草稿可编辑");
+        title=headline;
+        changeType=kind;
+        reason=why;
+        owner=person;
+        riskLevel=risk;
+        dueDate=day;
+    }
+
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    public void recordStep(String next,String login,String productVersion,String event) {
+        if ("已关闭".equals(status))throw new IllegalStateException("变更已关闭");
+        switch (event) {
+            case "SUBMIT" -> {
+                submittedBy=login;
+                versionAtReview=productVersion;
+            }
+            case "APPROVE" -> approvedBy=login;
+            case "IMPLEMENT" -> implementedBy=login;
+            case "RETURN","REWORK","WITHDRAW" -> {
+                submittedBy=null;
+                approvedBy=null;
+                implementedBy=null;
+                versionAtReview=null;
+            }
+            case "REJECT" -> implementedBy=null;
+            case "VERIFY" -> { }
+            default -> throw new IllegalArgumentException("不支持的变更处理");
+        }
+        status=next;
+    }
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */

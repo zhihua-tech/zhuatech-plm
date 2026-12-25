@@ -37,12 +37,4 @@ public PlmController(PlmService service){this.service=service;}
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
     @PostMapping("/products") @PreAuthorize("hasAnyRole('ADMIN','PRODUCT_ENGINEER')") public ApiResponse<ProductView> createProduct(@Valid @RequestBody CreateProductRequest r){return ApiResponse.ok("产品创建成功",service.createProduct(r));}
-    /**
-     * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
-     */
-    @PostMapping("/changes") @PreAuthorize("hasAnyRole('ADMIN','PRODUCT_ENGINEER')") public ApiResponse<ChangeView> createChange(@Valid @RequestBody CreateChangeRequest r){return ApiResponse.ok("工程变更已创建",service.createChange(r));}
-    /**
-     * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
-     */
-    @PatchMapping("/changes/{id}/advance") @PreAuthorize("hasAnyRole('ADMIN','PRODUCT_ENGINEER','REVIEWER')") public ApiResponse<ChangeView> advance(@PathVariable Long id){return ApiResponse.ok("工程变更状态已推进",service.advanceChange(id));}
 }

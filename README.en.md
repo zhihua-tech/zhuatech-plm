@@ -1,5 +1,11 @@
 [简体中文](README.md) | **English**
 
+## Engineering change approvals and evidence
+
+After sign-in, open Engineering Changes to create and revise a draft. Choose a product, check its BOM and documents, and submit to freeze the product version. An independent reviewer approves or returns it. High-risk approval, implementation and verification require reference numbers. The engineer records implementation; the reviewer verifies or sends the change back for correction. A changed product revision requires a new review. Read the last 100 events and field snapshots in the detail drawer. Export includes all filtered pages.
+
+Back up MySQL before Flyway V2__engineering_audit.sql. Existing rows start at revision zero with no fabricated signatures. Return legacy changes without prerequisite decisions for re-review. GET /api/plm/changes/{id} returns permitted actions. PUT with expectedRevision edits a draft. PATCH /api/plm/changes/{id}/advance requires action, opinion, expectedRevision and applicable reference. Refresh on 409. Bodyless advances are no longer supported. Remove sample users and replace the application secret before non-demo use.
+
 ## PLM · Period-to-period exception review
 
 **Shared workstations:** Select **结束本次核算** to clear inputs, baseline, results and credentials from this tab. This does not log out of the main application. Access denial also clears the workspace. Remove any downloaded files separately.

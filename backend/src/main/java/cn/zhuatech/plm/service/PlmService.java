@@ -41,9 +41,5 @@ import cn.zhuatech.plm.common.BusinessException; import cn.zhuatech.plm.dto.PlmD
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    @Transactional public ChangeView createChange(CreateChangeRequest r){String no="ECR-"+LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));return ChangeView.from(changes.save(new ChangeRequest(no,r.title(),r.productCode(),r.changeType(),r.reason(),r.owner(),r.dueDate(),r.riskLevel(),"草稿")));}
-    /**
-     * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
-     */
-    @Transactional public ChangeView advanceChange(Long id){var change=changes.findById(id).orElseThrow(()->new BusinessException("工程变更不存在"));if("已关闭".equals(change.getStatus()))throw new BusinessException("工程变更已关闭");change.advance();return ChangeView.from(change);}
+
 }

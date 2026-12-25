@@ -30,10 +30,10 @@ public static PartView from(Part p){return new PartView(p.getId(),p.getPartNo(),
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    public record ChangeView(Long id,String changeNo,String title,String productCode,String changeType,String reason,String owner,LocalDate dueDate,String riskLevel,String status){/**
+    public record ChangeView(Long id,String changeNo,String title,String productCode,String changeType,String reason,String owner,LocalDate dueDate,String riskLevel,String status,long revision,String createdBy){/**
                                                                                                                                                                                      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                                                                                                                      */
-public static ChangeView from(ChangeRequest c){return new ChangeView(c.getId(),c.getChangeNo(),c.getTitle(),c.getProductCode(),c.getChangeType(),c.getReason(),c.getOwner(),c.getDueDate(),c.getRiskLevel(),c.getStatus());}}
+public static ChangeView from(ChangeRequest c){return new ChangeView(c.getId(),c.getChangeNo(),c.getTitle(),c.getProductCode(),c.getChangeType(),c.getReason(),c.getOwner(),c.getDueDate(),c.getRiskLevel(),c.getStatus(),c.getRevision(),c.getCreatedBy());}}
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
@@ -52,5 +52,5 @@ public static DocumentView from(TechnicalDocument d){return new DocumentView(d.g
     /**
      * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
      */
-    public record CreateChangeRequest(@NotBlank String title,@NotBlank String productCode,@NotBlank String changeType,@NotBlank @Size(max=300) String reason,@NotBlank String owner,@NotNull @FutureOrPresent LocalDate dueDate,@Pattern(regexp="低|中|高") String riskLevel){}
+    public record CreateChangeRequest(@NotBlank String title,@NotBlank String productCode,@NotBlank String changeType,@NotBlank @Size(max=300) String reason,@NotBlank String owner,@NotNull @FutureOrPresent LocalDate dueDate,@NotBlank @Pattern(regexp="低|中|高") String riskLevel){}
 }

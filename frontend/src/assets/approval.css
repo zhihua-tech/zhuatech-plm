@@ -1,0 +1,85 @@
+/* Copyright 2026 Shanghai Rujing Zhihua Information Technology Co., Ltd. · https://www.zhuatech.cn/ */
+.shell,.login{--nav:#182437;--blue:#0964df;--blue2:#005ac6;--orange:var(--blue);font-size:14px;background:#f4f6f9;color:#192638}
+.login .login-logo>span,.shell .brand>span,.shell .side nav a.router-link-active:before,.login .btn.primary{background:#1664e2;box-shadow:none;border-radius:2px}
+.login .login-copy h1{font-size:28px;letter-spacing:.02em}
+.shell .side{width:212px;padding:20px 10px}
+.shell .side nav a{border-radius:2px;padding:11px 14px;font-size:14px}
+.shell .side nav a.router-link-active{background:#153764;color:#fff}
+.shell .side nav i{display:none}
+.shell .brand strong{font-size:16px}
+.shell .side small,.shell .side section>p{color:#a5b6cf;font-size:12px}
+.shell .side-foot b,.shell .side-foot small{font-size:13px}
+.shell .main{margin-left:212px;min-width:0}
+.shell .top{display:flex;justify-content:space-between;height:56px;gap:16px;background:#fff;border-color:#dee3ea;padding:0 22px}
+.shell .top>div{display:flex;gap:12px;align-items:center}
+.shell .top>div:first-child small,.shell .top>div:first-child b{font-size:14px;color:#283749;margin:0}
+.shell .top>div:first-child small{border-right:1px solid #dde1e6;padding-right:12px;color:#647388}
+.shell .gate-mobile{display:none}
+.gate-container{padding:20px 22px 36px}
+.gate-page{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;text-align:left;line-height:1.55;color:#203148}
+.gate-page h1,.gate-page h2,.gate-page h3{font-weight:600;letter-spacing:0;color:#17273d;margin:0;font-size:16px}
+.gate-page h1{font-size:20px;margin-right:auto}
+.gate-page h3{margin:20px 0 8px}
+.gate-page p,.gate-dialog details{margin:6px 0;font-size:14px;overflow-wrap:anywhere}
+.gate-page [role=alert],.login [role=alert],.gate-page .red{color:#bd3527}
+.gate-page [role=status]{color:#087455;background:#edf9f2;padding:8px 14px}
+.gate-page :is(input:not([type=checkbox]),textarea,select,button),.gate-search :is(input,button),.gate-signout{
+  color:#1c304d;background:#fff;font:inherit;font-size:14px;min-height:32px;padding:4px 12px;border:1px solid #bec9d7;border-radius:2px;max-width:100%;line-height:1.5}
+.gate-page :is(button,select),.gate-search button{cursor:pointer}
+.gate-page button:hover:not(:disabled),.gate-search button:hover,.gate-signout:hover,.gate-page button.chosen{border-color:#1260dd;color:#065ed9;background:#f2f7ff}
+.gate-search{display:flex;align-items:center;margin-left:auto}
+.gate-search input{width:270px}
+.gate-page button:disabled,.gate-search button:disabled{cursor:not-allowed;opacity:.52}
+.gate-page :focus-visible,.shell .top :focus-visible{outline:2px solid #2176e1;outline-offset:2px}
+.gate-page button.gate-primary,.gate-page button.gate-primary:hover:not(:disabled){background:#0964df;border-color:#0964df;color:white}
+.gate-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gate-tools.end{justify-content:flex-end;font-size:13px;color:#516279}
+.gate-tools label{display:flex;gap:6px;align-items:center}
+.gate-tools>input[type=search]{width:255px}
+.gate-tools>select{max-width:min(260px,100%)}
+.gate-page input[type=checkbox]{accent-color:#0964df;width:15px;height:15px;margin:0}
+.gate-tabs{display:flex;max-width:100%;overflow:auto;background:#fff;border-bottom:1px solid #e3e8ee}
+.gate-tabs button{border:none;border-bottom:2px solid transparent;white-space:nowrap;padding:10px 15px}
+.gate-tabs button.on{color:#075ad3;border-color:#0964df;font-weight:600}
+.gate-sheet,.gate-stats{background:#fff;min-width:0;border:1px solid #e3e8ee}
+.gate-sheet>.gate-tools{padding:15px 16px}
+.gate-scroll{overflow:auto;max-height:67vh;min-width:0}
+.gate-page .gate-scroll table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap;text-align:left;table-layout:auto}
+.gate-scroll th,.gate-scroll td{padding:11px 15px;border:0;border-bottom:1px solid #e7ebef;font-size:14px;max-width:390px;white-space:normal;min-width:94px;overflow-wrap:anywhere;text-align:left}
+.gate-scroll th{position:sticky;top:0;color:#37465b;background:#f5f7fb;z-index:1;font-weight:600;white-space:nowrap}
+.gate-scroll td:first-child,.gate-scroll td:last-child{white-space:nowrap}
+.gate-scroll tr:hover td,.gate-scroll tr.focusRow td{background:#eef5ff}
+.gate-page a,.gate-page button.gate-link{color:#095bd3;font-size:14px;min-height:0;padding:0;border:none;background:none;white-space:nowrap;margin-right:10px}
+.gate-page a:hover,.gate-page button.gate-link:hover{text-decoration:underline}
+.gate-page .gate-dialog{margin:0 0 0 auto;position:fixed;inset:0;width:min(640px,100vw);height:100dvh;max-width:100vw;max-height:100dvh;border:0;padding:0 24px 32px;overflow:auto;color:inherit;line-height:1.65;background:white}
+.gate-dialog::backdrop{background:rgb(18 32 52 / 37%)}
+.gate-dialog>.gate-tools:first-child{position:sticky;top:0;z-index:2;justify-content:space-between;background:#fff;border-bottom:1px solid #dde3ed;padding:15px 0;margin-bottom:14px}
+.gate-dialog>.gate-tools:not(:first-child){margin:15px 0}
+.gate-fields{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:16px 0;border:0;min-width:0}
+.gate-fields>label{display:grid;gap:5px;min-width:0}
+.gate-fields .full{grid-column:1/-1}
+.gate-fields textarea{resize:vertical}
+.gate-events{padding:0 0 0 18px}
+.gate-events li{padding:12px 0;border-bottom:1px solid #e0e7ef}
+.gate-events summary{color:#0964df;cursor:pointer}
+.gate-events p{font-size:13px;color:#465a74}
+.gate-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));padding:17px;gap:14px}
+.gate-stats a{border-left:2px solid #1864dc;padding:0 14px;color:#465a74}
+.gate-stats a b{display:block;font-size:22px;color:#152d50}
+@media(max-width:960px){
+.shell .main{margin:0}.shell .side,.shell .top>div:first-child small{display:none}
+.shell .gate-mobile{display:flex;gap:14px;overflow:auto;white-space:nowrap;color:#37465b;padding:12px 14px;background:white;border-bottom:1px solid #dce3ec}
+.gate-mobile .router-link-active{color:#0964df}
+.gate-container{padding:13px}
+.shell .top{padding:0 13px;gap:10px}
+.gate-search input{width:180px}}
+@media(max-width:580px){
+.gate-search{display:none}.shell .top{height:48px}
+.gate-page .gate-dialog{padding:0 14px 20px}
+.gate-fields{grid-template-columns:minmax(0,1fr)}
+.gate-page .gate-tools{gap:8px}
+.gate-page h1{width:100%}
+.gate-scroll td,.gate-scroll th{padding:10px}
+.gate-tools>input[type=search]{width:100%}
+.gate-page .gate-scroll table{font-size:13px}
+}

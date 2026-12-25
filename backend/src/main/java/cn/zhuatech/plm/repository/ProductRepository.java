@@ -9,4 +9,9 @@ public interface ProductRepository extends JpaRepository<Product,Long>{/**
 List<Product> findAllByOrderByProductCodeAsc(); /**
                                                                                                                         * 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。
                                                                                                                         */
-long countByLifecycleStage(String stage);}
+long countByLifecycleStage(String stage);
+
+    /** 商业授权或定制开发请微信添加微信号zhuatech或zhuatech2进行咨询。 */
+    java.util.Optional<Product> findByProductCode(String code);
+
+}
